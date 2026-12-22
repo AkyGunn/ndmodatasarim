@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react'
 
+const publicAsset = (fileName) => `${import.meta.env.BASE_URL}${fileName}`
+
 export default function App() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -74,11 +76,11 @@ export default function App() {
         </div>
         <div className="atelier-route" aria-label="Záběry z ateliéru Nari Dikim">
           <div className="route-track">
-            <div className="route-point above"><img src="/image-1.jpeg" alt="Návrhářská práce v ateliéru" /></div>
-            <div className="route-point below"><img src="/image-2.jpeg" alt="Tým připravuje návrh oděvu" /></div>
-            <div className="route-point above"><img src="/image-3.jpeg" alt="Šití látky na stroji" /></div>
-            <div className="route-point below"><img src="/image-7.jpeg" alt="Pohled do šicí dílny" /></div>
-            <div className="route-point above"><img src="/image-8.jpeg" alt="Krejčovské pomůcky a látky" /></div>
+            <div className="route-point above"><img src={publicAsset('image-1.jpeg')} alt="Návrhářská práce v ateliéru" /></div>
+            <div className="route-point below"><img src={publicAsset('image-2.jpeg')} alt="Tým připravuje návrh oděvu" /></div>
+            <div className="route-point above"><img src={publicAsset('image-3.jpeg')} alt="Šití látky na stroji" /></div>
+            <div className="route-point below"><img src={publicAsset('image-7.jpeg')} alt="Pohled do šicí dílny" /></div>
+            <div className="route-point above"><img src={publicAsset('image-8.jpeg')} alt="Krejčovské pomůcky a látky" /></div>
           </div>
         </div>
       </section>
@@ -86,18 +88,18 @@ export default function App() {
         <h2 id="services-title">Naše služby</h2>
         <p className="services-intro">Nabízíme šití svatebních a večerních šatů, stejně jako šatů na narozeninové oslavy či promoce. Pracujeme s využitím nejmodernějších šicích strojů, overlocků a tvorby střihů ve 3D. Společně s mým týmem vám zaručíme, že budete zářit! Kontaktujte nás ještě dnes.</p>
         <div className="service-gallery" aria-label="Záběry z módního ateliéru">
-          <div className="service-photo"><img src="/image-3.jpeg" alt="Šicí stroj při práci s látkou" /></div>
-          <div className="service-photo"><img src="/image-4.jpeg" alt="Koláž z tvůrčí šicí dílny" /></div>
-          <div className="service-photo"><img src="/image-5.jpeg" alt="Vyšívací stroj při zdobení látky" /></div>
-          <div className="service-photo"><img src="/image-6.jpeg" alt="Ručně zhotovené společenské šaty" /></div>
-          <div className="service-photo"><img src="/image-7.jpeg" alt="Šicí dílna s pracovními stoly a stroji" /></div>
-          <div className="service-photo"><img src="/image-8.jpeg" alt="Krejčovské pomůcky připravené k práci" /></div>
+          <div className="service-photo"><img src={publicAsset('image-3.jpeg')} alt="Šicí stroj při práci s látkou" /></div>
+          <div className="service-photo"><img src={publicAsset('image-4.jpeg')} alt="Koláž z tvůrčí šicí dílny" /></div>
+          <div className="service-photo"><img src={publicAsset('image-5.jpeg')} alt="Vyšívací stroj při zdobení látky" /></div>
+          <div className="service-photo"><img src={publicAsset('image-6.jpeg')} alt="Ručně zhotovené společenské šaty" /></div>
+          <div className="service-photo"><img src={publicAsset('image-7.jpeg')} alt="Šicí dílna s pracovními stoly a stroji" /></div>
+          <div className="service-photo"><img src={publicAsset('image-8.jpeg')} alt="Krejčovské pomůcky připravené k práci" /></div>
         </div>
       </section>
       <section className="about" id="about" aria-labelledby="about-title">
         <h2 id="about-title">O nás</h2>
         <div className="about-layout">
-          <div className="about-image"><img src="/image-1.jpeg" alt="Návrhářka pracuje na střihu oděvu v ateliéru" /></div>
+          <div className="about-image"><img src={publicAsset('image-1.jpeg')} alt="Návrhářka pracuje na střihu oděvu v ateliéru" /></div>
           <div className="about-copy">
             <p className="about-lead">Vítejte v šicí dílně Nari, místě, kde se setkává kreativita, inspirace a ruční práce. Naším cílem je poskytnout vám prostor, vybavení a podporu, které potřebujete k tomu, abyste si mohli splnit své šicí sny — ať už jste úplný začátečník, nebo zkušený tvůrce.</p>
             <h3>Jak to začalo?</h3>
