@@ -1,0 +1,125 @@
+import React, { useEffect, useState } from 'react'
+
+export default function App() {
+  const [isScrolled, setIsScrolled] = useState(false)
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isScrolling, setIsScrolling] = useState(false)
+  const [scrollProgress, setScrollProgress] = useState(0)
+
+  useEffect(() => {
+    let scrollTimer
+    const syncScroll = () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight
+      setIsScrolled(window.scrollY > 24)
+      setScrollProgress(maxScroll > 0 ? window.scrollY / maxScroll : 0)
+    }
+    const onScroll = () => {
+      syncScroll()
+      setIsScrolling(true)
+      window.clearTimeout(scrollTimer)
+      scrollTimer = window.setTimeout(() => setIsScrolling(false), 160)
+    }
+    syncScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', syncScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', syncScroll)
+      window.clearTimeout(scrollTimer)
+    }
+  }, [])
+
+  return (
+    <main className="site-shell" id="home">
+      <header className={`site-header${isScrolled ? ' is-scrolled' : ''}`}>
+        <nav className="main-nav" aria-label="Hlavní navigace">
+          <a className="nav-link active" href="#home">Domů</a>
+          <a className="nav-link" href="#about">O nás</a>
+        </nav>
+        <a className="brand" href="#home" aria-label="Nari Dikim, úvodní stránka">
+          <span className="brand-name">Nari Dikim</span>
+          <span className="brand-seal" aria-hidden="true" />
+          <span className="brand-caption">Módní ateliér</span>
+        </a>
+        <a className="header-contact" href="mailto:merhaba@naridikim.com"><span>Kontaktujte nás</span><span className="arrow" aria-hidden="true">↗</span></a>
+        <button
+          className="mobile-menu-toggle"
+          type="button"
+          aria-label={isMenuOpen ? 'Zavřít nabídku' : 'Otevřít nabídku'}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-menu"
+          onClick={() => setIsMenuOpen((open) => !open)}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d={isMenuOpen ? 'M5 5L19 19M19 5L5 19' : 'M3 6H21M3 12H21M3 18H21'} />
+          </svg>
+        </button>
+        <div className={`mobile-menu${isMenuOpen ? ' open' : ''}`} id="mobile-menu">
+          <a href="#home" onClick={() => setIsMenuOpen(false)}>Domů</a>
+          <a href="#about" onClick={() => setIsMenuOpen(false)}>O nás</a>
+          <a href="mailto:merhaba@naridikim.com" onClick={() => setIsMenuOpen(false)}>Kontaktujte nás <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+      <section className="hero" aria-labelledby="hero-title">
+        <svg className="hero-triangles" viewBox="0 0 105 492" fill="none" aria-hidden="true">
+          <path d="M1 236L80 153L1 0" />
+          <path d="M1 256L80 339L1 492" />
+        </svg>
+        <svg className="hero-triangles-mobile" viewBox="0 0 112 52" fill="none" aria-hidden="true">
+          <path d="M2 2H46L24 48Z" />
+          <path d="M66 2H110L88 48Z" />
+        </svg>
+        <div className="hero-copy">
+          <h1 id="hero-title">Každý steh,<br /><em>příběh šitý</em> na míru.</h1>
+        </div>
+        <div className="atelier-route" aria-label="Záběry z ateliéru Nari Dikim">
+          <div className="route-track">
+            <div className="route-point above"><img src="/image-1.jpeg" alt="Návrhářská práce v ateliéru" /></div>
+            <div className="route-point below"><img src="/image-2.jpeg" alt="Tým připravuje návrh oděvu" /></div>
+            <div className="route-point above"><img src="/image-3.jpeg" alt="Šití látky na stroji" /></div>
+            <div className="route-point below"><img src="/image-7.jpeg" alt="Pohled do šicí dílny" /></div>
+            <div className="route-point above"><img src="/image-8.jpeg" alt="Krejčovské pomůcky a látky" /></div>
+          </div>
+        </div>
+      </section>
+      <section className="services" id="services" aria-labelledby="services-title">
+        <h2 id="services-title">Naše služby</h2>
+        <p className="services-intro">Nabízíme šití svatebních a večerních šatů, stejně jako šatů na narozeninové oslavy či promoce. Pracujeme s využitím nejmodernějších šicích strojů, overlocků a tvorby střihů ve 3D. Společně s mým týmem vám zaručíme, že budete zářit! Kontaktujte nás ještě dnes.</p>
+        <div className="service-gallery" aria-label="Záběry z módního ateliéru">
+          <div className="service-photo"><img src="/image-3.jpeg" alt="Šicí stroj při práci s látkou" /></div>
+          <div className="service-photo"><img src="/image-4.jpeg" alt="Koláž z tvůrčí šicí dílny" /></div>
+          <div className="service-photo"><img src="/image-5.jpeg" alt="Vyšívací stroj při zdobení látky" /></div>
+          <div className="service-photo"><img src="/image-6.jpeg" alt="Ručně zhotovené společenské šaty" /></div>
+          <div className="service-photo"><img src="/image-7.jpeg" alt="Šicí dílna s pracovními stoly a stroji" /></div>
+          <div className="service-photo"><img src="/image-8.jpeg" alt="Krejčovské pomůcky připravené k práci" /></div>
+        </div>
+      </section>
+      <section className="about" id="about" aria-labelledby="about-title">
+        <h2 id="about-title">O nás</h2>
+        <div className="about-layout">
+          <div className="about-image"><img src="/image-1.jpeg" alt="Návrhářka pracuje na střihu oděvu v ateliéru" /></div>
+          <div className="about-copy">
+            <p className="about-lead">Vítejte v šicí dílně Nari, místě, kde se setkává kreativita, inspirace a ruční práce. Naším cílem je poskytnout vám prostor, vybavení a podporu, které potřebujete k tomu, abyste si mohli splnit své šicí sny — ať už jste úplný začátečník, nebo zkušený tvůrce.</p>
+            <h3>Jak to začalo?</h3>
+            <p>Jmenuji se Narin a šití je součástí mého života od dětství. Vyrůstala jsem v době, kdy nebylo jednoduché pořídit si pěkné oblečení, a tak jsem si od malička šila sama. Postupně se z nutnosti stala vášeň, která mě provází celý život — a nakonec mě dovedla až sem, k otevření tohoto projektu.</p>
+            <p>V roce 2014 jsem absolvovala COPG, nejvýznamnější školu módního návrhářství v České republice. Do roku 2016 jsem se stala odbornicí na obsluhu šicích strojů a začala jsem vést školení. V roce 2017 jsem působila jako kostýmní výtvarnice pro televizi Prima, jednu z nejvýznamnějších televizních stanic v České republice.</p>
+            <p>Pracovala jsem mnoho let v oblasti filmové a televizní produkce i ve filmových krejčovských dílnách, kde jsem získala spoustu zkušeností i inspirace. Během těchto let ve mně uzrála myšlenka vytvořit místo, kde se o své znalosti a dovednosti mohu podělit s ostatními a pomoci jim objevit radost z vlastní tvorby.</p>
+            <p>V současné době vedu vlastní módní ateliér, kde společně se svým zkušeným týmem využívám nejmodernější šicí techniku.</p>
+            <h3>Proč právě naše dílna?</h3>
+            <p>Věříme, že kreativita patří všem — a právě proto je naše dílna otevřená každému. Pomůžeme vám najít odvahu začít a ukážeme vám, že i vy si dokážete ušít vlastní originální kousky. U nás najdete plně vybavený prostor, podporu i inspiraci, kterou na své cestě potřebujete.</p>
+          </div>
+        </div>
+      </section>
+      <div className="scroll-rail" aria-hidden="true">
+        <span className="scroll-scissors" style={{ top: `calc(${Math.min(scrollProgress, 1) * 100}% - 15px)` }}>
+          <svg viewBox="0 0 24 24" focusable="false">
+            <circle cx="7" cy="18" r="3" />
+            <circle cx="17" cy="18" r="3" />
+            <path d={isScrolling ? 'M9.2 15L2.5 3.5M14.8 15L21.5 3.5' : 'M9.2 15L9.5 3.5M14.8 15L14.5 3.5'} />
+            <circle className="scissor-pivot" cx="12" cy="12" r="1.25" />
+          </svg>
+        </span>
+      </div>
+    </main>
+  )
+}
