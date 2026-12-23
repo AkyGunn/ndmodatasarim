@@ -3,6 +3,8 @@ import React, { useEffect, useState } from 'react'
 const publicAsset = (fileName) => `${import.meta.env.BASE_URL}${fileName}`
 
 export default function App() {
+  const page = window.location.pathname.endsWith('/prices.html') ? 'prices' : window.location.pathname.endsWith('/about.html') ? 'about' : window.location.pathname.endsWith('/contact.html') ? 'contact' : 'home'
+  const pageUrl = (file) => `${import.meta.env.BASE_URL}${file}`
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolling, setIsScrolling] = useState(false)
@@ -58,15 +60,16 @@ export default function App() {
     <main className="site-shell" id="home">
       <header className={`site-header${isScrolled ? ' is-scrolled' : ''}`}>
         <nav className="main-nav" aria-label="Hlavní navigace">
-          <a className="nav-link active" href="#home">Domů</a>
-          <a className="nav-link" href="#about">O nás</a>
+          <a className={`nav-link${page === 'home' ? ' active' : ''}`} href={pageUrl('index.html')}>Domů</a>
+          <a className={`nav-link${page === 'about' ? ' active' : ''}`} href={pageUrl('about.html')}>O nás</a>
+          <a className={`nav-link${page === 'prices' ? ' active' : ''}`} href={pageUrl('prices.html')}>Ceník</a>
         </nav>
         <a className="brand" href="#home" aria-label="Narin Dikim, úvodní stránka">
           <span className="brand-name">Ateliér krejčovství a módního návrhářství</span>
           <span className="brand-seal" aria-hidden="true" />
           <span className="brand-caption">Narin</span>
         </a>
-        <a className="header-contact" href="#contact"><span>Kontaktujte nás</span><span className="arrow" aria-hidden="true">↗</span></a>
+        <a className="header-contact" href={pageUrl('contact.html')}><span>Kontakt</span><span className="arrow" aria-hidden="true">↗</span></a>
         <button
           className="mobile-menu-toggle"
           type="button"
@@ -80,12 +83,13 @@ export default function App() {
           </svg>
         </button>
         <div className={`mobile-menu${isMenuOpen ? ' open' : ''}`} id="mobile-menu">
-          <a href="#home" onClick={() => setIsMenuOpen(false)}>Domů</a>
-          <a href="#about" onClick={() => setIsMenuOpen(false)}>O nás</a>
-          <a href="#contact" onClick={() => setIsMenuOpen(false)}>Kontaktujte nás <span aria-hidden="true">↗</span></a>
+          <a href={pageUrl('index.html')} onClick={() => setIsMenuOpen(false)}>Domů</a>
+          <a href={pageUrl('about.html')} onClick={() => setIsMenuOpen(false)}>O nás</a>
+          <a href={pageUrl('prices.html')} onClick={() => setIsMenuOpen(false)}>Ceník</a>
+          <a href={pageUrl('contact.html')} onClick={() => setIsMenuOpen(false)}>Kontakt <span aria-hidden="true">↗</span></a>
         </div>
       </header>
-      <section className="hero" aria-labelledby="hero-title">
+      {page === 'home' && <><section className="hero" aria-labelledby="hero-title">
         <svg className="hero-triangles" viewBox="0 0 105 492" fill="none" aria-hidden="true">
           <path d="M1 236L80 153L1 0" />
           <path d="M1 256L80 339L1 492" />
@@ -118,8 +122,8 @@ export default function App() {
           <div className="service-photo"><img src={publicAsset('image-7.jpeg')} alt="Šicí dílna s pracovními stoly a stroji" /></div>
           <div className="service-photo"><img src={publicAsset('image-8.jpeg')} alt="Krejčovské pomůcky připravené k práci" /></div>
         </div>
-      </section>
-      <section className="about" id="about" aria-labelledby="about-title">
+      </section></>}
+      {(page === 'home' || page === 'about') && <section className="about" id="about" aria-labelledby="about-title">
         <h2 id="about-title">O nás</h2>
         <div className="about-layout">
           <div className="about-image"><img src={publicAsset('image-2.png')} alt="Švadlena šije látku na šicím stroji" /></div>
@@ -134,8 +138,8 @@ export default function App() {
             <p>Věříme, že kreativita patří všem — a právě proto je naše dílna otevřená každému. Pomůžeme vám najít odvahu začít a ukážeme vám, že i vy si dokážete ušít vlastní originální kousky. U nás najdete plně vybavený prostor, podporu i inspiraci, kterou na své cestě potřebujete.</p>
           </div>
         </div>
-      </section>
-      <section className="contact-section" id="contact" aria-labelledby="contact-title">
+      </section>}
+      {(page === 'home' || page === 'contact') && <section className="contact-section" id="contact" aria-labelledby="contact-title">
         <h2 id="contact-title">Kontaktujte nás</h2>
         <div className="contact-layout">
           <div className="contact-details">
@@ -160,7 +164,21 @@ export default function App() {
             <a className="map-link" href="https://www.google.com/maps/search/?api=1&query=Evropsk%C3%A1%201728%2F51%2C%20160%2000%20Praha%206%20-%20Dejvice" target="_blank" rel="noreferrer">Otevřít v Google Maps <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-      </section>
+      </section>}
+      {page === 'prices' && <section className="pricing-page" aria-labelledby="prices-title">
+        <p className="pricing-eyebrow">Ateliér Narin</p>
+        <h1 id="prices-title">Ceník</h1>
+        <div className="pricing-list">
+          <div className="pricing-row"><span>Zúžení společenských a svatebních šatů</span><strong>600–1 500 Kč</strong></div>
+          <div className="pricing-row"><span>Zkrácení společenských a svatebních šatů</span><strong>400–600 Kč</strong></div>
+          <div className="pricing-group"><h2>Šaty na míru</h2>
+            <div className="pricing-row"><span>Šaty na promoci</span><strong>5 000 Kč</strong></div>
+            <div className="pricing-row"><span>Svatební šaty</span><strong>25 000 Kč</strong></div>
+            <div className="pricing-row"><span>Večerní šaty nebo župan</span><strong>2 000 Kč</strong></div>
+          </div>
+        </div>
+        <p className="pricing-note"><strong>Upozornění:</strong> Oděvy zhotovené na míru jsou předávány po 3 zkouškách.</p>
+      </section>}
       <footer className="site-footer">
         <div className="footer-heading"><span className="footer-brand">Narin Dikim</span><span>Ateliér krejčovství a módního návrhářství</span></div>
         <div className="footer-column"><h3>Otevírací doba</h3><p>Po, Út, Čt: 10:00–17:00<br />St: 12:00–19:00<br />Pá: 10:00–16:00</p></div>

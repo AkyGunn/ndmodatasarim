@@ -250,3 +250,15 @@ h1 { font-size: clamp(42px, 5.2vw, 70px); }
   .route-point::after { display: none; }
   .scroll-rail { right: 8px; }
 }
+
+.pricing-page { width: min(100%, 950px); min-height: 65vh; margin: 0 auto; padding: clamp(72px, 10vw, 132px) clamp(25px, 7vw, 90px) 110px; }
+.pricing-eyebrow { margin: 0 0 12px; text-align: center; color: #96865b; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+.pricing-page > h1 { margin: 0 0 56px; text-align: center; color: #302e29; font: 400 clamp(44px, 6vw, 68px)/1 'Cormorant Garamond', Georgia, serif; }
+.pricing-list { border-top: 1px solid #dedbd3; }
+.pricing-row { min-height: 78px; padding: 20px 4px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid #e8e5de; color: #625f58; font-size: 14px; font-weight: 300; }
+.pricing-row strong { flex: 0 0 auto; color: #302e29; font-weight: 400; }
+.pricing-group { padding-top: 32px; }
+.pricing-group h2 { margin: 0 0 12px; color: #302e29; font: 400 30px/1.2 'Cormorant Garamond', Georgia, serif; }
+.pricing-note { margin: 34px 0 0; color: #77736d; font-size: 13px; line-height: 1.8; font-weight: 300; }
+.pricing-note strong { color: #302e29; font-weight: 500; }
+@media (max-width: 650px) { .pricing-page { min-height: 60vh; padding: 60px 25px 74px; }.pricing-page > h1 { margin-bottom: 38px; }.pricing-row { min-height: 70px; gap: 14px; font-size: 12px; }.pricing-row strong { text-align: right; font-size: 12px; }.pricing-group { padding-top: 25px; } }
