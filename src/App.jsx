@@ -100,7 +100,7 @@ export default function App() {
         <div className="atelier-route" aria-label="Záběry z ateliéru Narin Dikim">
           <div className="route-track">
             <div className="route-point above"><img src={publicAsset('image-1.jpeg')} alt="Návrhářská práce v ateliéru" role="button" tabIndex={0} aria-haspopup="dialog" onClick={() => openPhoto('image-1.jpeg', 'Návrhářská práce v ateliéru')} onKeyDown={(event) => onPhotoKeyDown(event, 'image-1.jpeg', 'Návrhářská práce v ateliéru')} /></div>
-            <div className="route-point below"><img src={publicAsset('image-9.png')} alt="Švadlena šije látku na šicím stroji" role="button" tabIndex={0} aria-haspopup="dialog" onClick={() => openPhoto('image-9.png', 'Švadlena šije látku na šicím stroji')} onKeyDown={(event) => onPhotoKeyDown(event, 'image-9.png', 'Švadlena šije látku na šicím stroji')} /></div>
+            <div className="route-point below"><img src={publicAsset('image-2.png')} alt="Švadlena šije látku na šicím stroji" role="button" tabIndex={0} aria-haspopup="dialog" onClick={() => openPhoto('image-2.png', 'Švadlena šije látku na šicím stroji')} onKeyDown={(event) => onPhotoKeyDown(event, 'image-2.png', 'Švadlena šije látku na šicím stroji')} /></div>
             <div className="route-point above"><img src={publicAsset('image-3.jpeg')} alt="Šití látky na stroji" role="button" tabIndex={0} aria-haspopup="dialog" onClick={() => openPhoto('image-3.jpeg', 'Šití látky na stroji')} onKeyDown={(event) => onPhotoKeyDown(event, 'image-3.jpeg', 'Šití látky na stroji')} /></div>
             <div className="route-point below"><img src={publicAsset('image-7.jpeg')} alt="Pohled do šicí dílny" role="button" tabIndex={0} aria-haspopup="dialog" onClick={() => openPhoto('image-7.jpeg', 'Pohled do šicí dílny')} onKeyDown={(event) => onPhotoKeyDown(event, 'image-7.jpeg', 'Pohled do šicí dílny')} /></div>
             <div className="route-point above"><img src={publicAsset('image-8.jpeg')} alt="Krejčovské pomůcky a látky" role="button" tabIndex={0} aria-haspopup="dialog" onClick={() => openPhoto('image-8.jpeg', 'Krejčovské pomůcky a látky')} onKeyDown={(event) => onPhotoKeyDown(event, 'image-8.jpeg', 'Krejčovské pomůcky a látky')} /></div>
@@ -122,7 +122,7 @@ export default function App() {
       <section className="about" id="about" aria-labelledby="about-title">
         <h2 id="about-title">O nás</h2>
         <div className="about-layout">
-          <div className="about-image"><img src={publicAsset('image-2.jpeg')} alt="Návrhářka pracuje na návrhu oděvu u počítače" /></div>
+          <div className="about-image"><img src={publicAsset('image-2.png')} alt="Švadlena šije látku na šicím stroji" /></div>
           <div className="about-copy">
             <p className="about-lead">Vítejte v šicí dílně Narin, místě, kde se setkává kreativita, inspirace a ruční práce. Naším cílem je poskytnout vám prostor, vybavení a podporu, které potřebujete k tomu, abyste si mohli splnit své šicí sny — ať už jste úplný začátečník, nebo zkušený tvůrce.</p>
             <h3>Jak to začalo?</h3>
