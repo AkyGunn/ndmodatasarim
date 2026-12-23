@@ -7,6 +7,7 @@ export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolling, setIsScrolling] = useState(false)
   const [scrollProgress, setScrollProgress] = useState(0)
+  const [activePhoto, setActivePhoto] = useState(null)
 
   useEffect(() => {
     let scrollTimer
@@ -30,6 +31,28 @@ export default function App() {
       window.clearTimeout(scrollTimer)
     }
   }, [])
+
+  useEffect(() => {
+    if (!activePhoto) return undefined
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setActivePhoto(null)
+    }
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [activePhoto])
+
+  const openPhoto = (fileName, alt) => setActivePhoto({ src: publicAsset(fileName), alt })
+  const onPhotoKeyDown = (event, fileName, alt) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      openPhoto(fileName, alt)
+    }
+  }
 
   return (
     <main className="site-shell" id="home">
@@ -76,11 +99,11 @@ export default function App() {
         </div>
         <div className="atelier-route" aria-label="Záběry z ateliéru Narin Dikim">
           <div className="route-track">
-            <div className="route-point above"><img src={publicAsset('image-1.jpeg')} alt="Návrhářská práce v ateliéru" /></div>
-            <div className="route-point below"><img src={publicAsset('image-2.jpeg')} alt="Tým připravuje návrh oděvu" /></div>
-            <div className="route-point above"><img src={publicAsset('image-3.jpeg')} alt="Šití látky na stroji" /></div>
-            <div className="route-point below"><img src={publicAsset('image-7.jpeg')} alt="Pohled do šicí dílny" /></div>
-            <div className="route-point above"><img src={publicAsset('image-8.jpeg')} alt="Krejčovské pomůcky a látky" /></div>
+            <div className="route-point above"><img src={publicAsset('image-1.jpeg')} alt="Návrhářská práce v ateliéru" role="button" tabIndex={0} aria-haspopup="dialog" onClick={() => openPhoto('image-1.jpeg', 'Návrhářská práce v ateliéru')} onKeyDown={(event) => onPhotoKeyDown(event, 'image-1.jpeg', 'Návrhářská práce v ateliéru')} /></div>
+            <div className="route-point below"><img src={publicAsset('image-2.jpeg')} alt="Tým připravuje návrh oděvu" role="button" tabIndex={0} aria-haspopup="dialog" onClick={() => openPhoto('image-2.jpeg', 'Tým připravuje návrh oděvu')} onKeyDown={(event) => onPhotoKeyDown(event, 'image-2.jpeg', 'Tým připravuje návrh oděvu')} /></div>
+            <div className="route-point above"><img src={publicAsset('image-3.jpeg')} alt="Šití látky na stroji" role="button" tabIndex={0} aria-haspopup="dialog" onClick={() => openPhoto('image-3.jpeg', 'Šití látky na stroji')} onKeyDown={(event) => onPhotoKeyDown(event, 'image-3.jpeg', 'Šití látky na stroji')} /></div>
+            <div className="route-point below"><img src={publicAsset('image-7.jpeg')} alt="Pohled do šicí dílny" role="button" tabIndex={0} aria-haspopup="dialog" onClick={() => openPhoto('image-7.jpeg', 'Pohled do šicí dílny')} onKeyDown={(event) => onPhotoKeyDown(event, 'image-7.jpeg', 'Pohled do šicí dílny')} /></div>
+            <div className="route-point above"><img src={publicAsset('image-8.jpeg')} alt="Krejčovské pomůcky a látky" role="button" tabIndex={0} aria-haspopup="dialog" onClick={() => openPhoto('image-8.jpeg', 'Krejčovské pomůcky a látky')} onKeyDown={(event) => onPhotoKeyDown(event, 'image-8.jpeg', 'Krejčovské pomůcky a látky')} /></div>
           </div>
         </div>
       </section>
@@ -144,6 +167,12 @@ export default function App() {
         <div className="footer-column"><h3>Kontakt</h3><a href="tel:+420608123354">+420 608 123 354</a><a href="mailto:narinebarseghyan@seznam.cz">narinebarseghyan@seznam.cz</a></div>
         <div className="footer-column"><h3>Najdete nás</h3><a href="https://www.google.com/maps/search/?api=1&query=Evropsk%C3%A1%201728%2F51%2C%20160%2000%20Praha%206%20-%20Dejvice" target="_blank" rel="noreferrer">Evropská 1728/51,<br />160 00 Praha 6 - Dejvice</a></div>
       </footer>
+      {activePhoto && (
+        <div className="photo-modal" role="dialog" aria-modal="true" aria-label="Zvětšená fotografie" onClick={() => setActivePhoto(null)}>
+          <button className="photo-modal-close" type="button" aria-label="Zavřít fotografii" onClick={() => setActivePhoto(null)}>×</button>
+          <img src={activePhoto.src} alt={activePhoto.alt} onClick={(event) => event.stopPropagation()} />
+        </div>
+      )}
       <div className="scroll-rail" aria-hidden="true">
         <span className="scroll-scissors" style={{ top: `calc(${Math.min(scrollProgress, 1) * 100}% - 15px)` }}>
           <svg viewBox="0 0 24 24" focusable="false">
