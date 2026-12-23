@@ -38,12 +38,12 @@ export default function App() {
           <a className="nav-link active" href="#home">Domů</a>
           <a className="nav-link" href="#about">O nás</a>
         </nav>
-        <a className="brand" href="#home" aria-label="Nari Dikim, úvodní stránka">
-          <span className="brand-name">Nari Dikim</span>
+        <a className="brand" href="#home" aria-label="Narin Dikim, úvodní stránka">
+          <span className="brand-name">Narin Dikim</span>
           <span className="brand-seal" aria-hidden="true" />
           <span className="brand-caption">Módní ateliér</span>
         </a>
-        <a className="header-contact" href="mailto:merhaba@naridikim.com"><span>Kontaktujte nás</span><span className="arrow" aria-hidden="true">↗</span></a>
+        <a className="header-contact" href="mailto:merhaba@narindikim.com"><span>Kontaktujte nás</span><span className="arrow" aria-hidden="true">↗</span></a>
         <button
           className="mobile-menu-toggle"
           type="button"
@@ -59,7 +59,7 @@ export default function App() {
         <div className={`mobile-menu${isMenuOpen ? ' open' : ''}`} id="mobile-menu">
           <a href="#home" onClick={() => setIsMenuOpen(false)}>Domů</a>
           <a href="#about" onClick={() => setIsMenuOpen(false)}>O nás</a>
-          <a href="mailto:merhaba@naridikim.com" onClick={() => setIsMenuOpen(false)}>Kontaktujte nás <span aria-hidden="true">↗</span></a>
+          <a href="mailto:merhaba@narindikim.com" onClick={() => setIsMenuOpen(false)}>Kontaktujte nás <span aria-hidden="true">↗</span></a>
         </div>
       </header>
       <section className="hero" aria-labelledby="hero-title">
@@ -74,7 +74,7 @@ export default function App() {
         <div className="hero-copy">
           <h1 id="hero-title">Každý steh,<br /><em>příběh šitý</em> na míru.</h1>
         </div>
-        <div className="atelier-route" aria-label="Záběry z ateliéru Nari Dikim">
+        <div className="atelier-route" aria-label="Záběry z ateliéru Narin Dikim">
           <div className="route-track">
             <div className="route-point above"><img src={publicAsset('image-1.jpeg')} alt="Návrhářská práce v ateliéru" /></div>
             <div className="route-point below"><img src={publicAsset('image-2.jpeg')} alt="Tým připravuje návrh oděvu" /></div>
@@ -101,7 +101,7 @@ export default function App() {
         <div className="about-layout">
           <div className="about-image"><img src={publicAsset('image-1.jpeg')} alt="Návrhářka pracuje na střihu oděvu v ateliéru" /></div>
           <div className="about-copy">
-            <p className="about-lead">Vítejte v šicí dílně Nari, místě, kde se setkává kreativita, inspirace a ruční práce. Naším cílem je poskytnout vám prostor, vybavení a podporu, které potřebujete k tomu, abyste si mohli splnit své šicí sny — ať už jste úplný začátečník, nebo zkušený tvůrce.</p>
+            <p className="about-lead">Vítejte v šicí dílně Narin, místě, kde se setkává kreativita, inspirace a ruční práce. Naším cílem je poskytnout vám prostor, vybavení a podporu, které potřebujete k tomu, abyste si mohli splnit své šicí sny — ať už jste úplný začátečník, nebo zkušený tvůrce.</p>
             <h3>Jak to začalo?</h3>
             <p>Jmenuji se Narin a šití je součástí mého života od dětství. Vyrůstala jsem v době, kdy nebylo jednoduché pořídit si pěkné oblečení, a tak jsem si od malička šila sama. Postupně se z nutnosti stala vášeň, která mě provází celý život — a nakonec mě dovedla až sem, k otevření tohoto projektu.</p>
             <p>V roce 2014 jsem absolvovala COPG, nejvýznamnější školu módního návrhářství v České republice. Do roku 2016 jsem se stala odbornicí na obsluhu šicích strojů a začala jsem vést školení. V roce 2017 jsem působila jako kostýmní výtvarnice pro televizi Prima, jednu z nejvýznamnějších televizních stanic v České republice.</p>
