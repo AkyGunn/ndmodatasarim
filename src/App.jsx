@@ -39,9 +39,8 @@ export default function App() {
           <a className="nav-link" href="#about">O nás</a>
         </nav>
         <a className="brand" href="#home" aria-label="Narin Dikim, úvodní stránka">
-          <span className="brand-name">Narin Dikim</span>
           <span className="brand-seal" aria-hidden="true" />
-          <span className="brand-caption">Módní ateliér</span>
+          <span className="brand-name">Ateliér krejčovství a módního návrhářství Narin</span>
         </a>
         <a className="header-contact" href="mailto:merhaba@narindikim.com"><span>Kontaktujte nás</span><span className="arrow" aria-hidden="true">↗</span></a>
         <button
