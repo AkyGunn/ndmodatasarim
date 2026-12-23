@@ -43,7 +43,7 @@ export default function App() {
           <span className="brand-seal" aria-hidden="true" />
           <span className="brand-caption">Narin</span>
         </a>
-        <a className="header-contact" href="mailto:merhaba@narindikim.com"><span>Kontaktujte nás</span><span className="arrow" aria-hidden="true">↗</span></a>
+        <a className="header-contact" href="#contact"><span>Kontaktujte nás</span><span className="arrow" aria-hidden="true">↗</span></a>
         <button
           className="mobile-menu-toggle"
           type="button"
@@ -59,7 +59,7 @@ export default function App() {
         <div className={`mobile-menu${isMenuOpen ? ' open' : ''}`} id="mobile-menu">
           <a href="#home" onClick={() => setIsMenuOpen(false)}>Domů</a>
           <a href="#about" onClick={() => setIsMenuOpen(false)}>O nás</a>
-          <a href="mailto:merhaba@narindikim.com" onClick={() => setIsMenuOpen(false)}>Kontaktujte nás <span aria-hidden="true">↗</span></a>
+          <a href="#contact" onClick={() => setIsMenuOpen(false)}>Kontaktujte nás <span aria-hidden="true">↗</span></a>
         </div>
       </header>
       <section className="hero" aria-labelledby="hero-title">
@@ -112,6 +112,38 @@ export default function App() {
           </div>
         </div>
       </section>
+      <section className="contact-section" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Kontaktujte nás</h2>
+        <div className="contact-layout">
+          <div className="contact-details">
+            <div className="contact-block hours-block">
+              <h3>Otevírací doba</h3>
+              <ul className="hours-list">
+                <li><span>Po</span><span>10:00–17:00</span></li>
+                <li><span>Út</span><span>10:00–17:00</span></li>
+                <li><span>St</span><span>12:00–19:00</span></li>
+                <li><span>Čt</span><span>10:00–17:00</span></li>
+                <li><span>Pá</span><span>10:00–16:00</span></li>
+              </ul>
+            </div>
+            <div className="contact-block contact-items">
+              <div><h3>Tel. číslo</h3><a href="tel:+420608123354">+420 608 123 354</a></div>
+              <div><h3>Email</h3><a href="mailto:narinebarseghyan@seznam.cz">narinebarseghyan@seznam.cz</a></div>
+              <div><h3>Najdete nás</h3><address>Evropská 1728/51,<br />160 00 Praha 6 - Dejvice</address></div>
+            </div>
+          </div>
+          <div className="contact-map">
+            <iframe title="Mapa ateliéru Narin Dikim v Praze 6" src="https://maps.google.com/maps?q=Evropsk%C3%A1%201728%2F51%2C%20160%2000%20Praha%206%20-%20Dejvice&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+            <a className="map-link" href="https://www.google.com/maps/search/?api=1&query=Evropsk%C3%A1%201728%2F51%2C%20160%2000%20Praha%206%20-%20Dejvice" target="_blank" rel="noreferrer">Otevřít v Google Maps <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+      <footer className="site-footer">
+        <div className="footer-heading"><span className="footer-brand">Narin Dikim</span><span>Ateliér krejčovství a módního návrhářství</span></div>
+        <div className="footer-column"><h3>Otevírací doba</h3><p>Po, Út, Čt: 10:00–17:00<br />St: 12:00–19:00<br />Pá: 10:00–16:00</p></div>
+        <div className="footer-column"><h3>Kontakt</h3><a href="tel:+420608123354">+420 608 123 354</a><a href="mailto:narinebarseghyan@seznam.cz">narinebarseghyan@seznam.cz</a></div>
+        <div className="footer-column"><h3>Najdete nás</h3><a href="https://www.google.com/maps/search/?api=1&query=Evropsk%C3%A1%201728%2F51%2C%20160%2000%20Praha%206%20-%20Dejvice" target="_blank" rel="noreferrer">Evropská 1728/51,<br />160 00 Praha 6 - Dejvice</a></div>
+      </footer>
       <div className="scroll-rail" aria-hidden="true">
         <span className="scroll-scissors" style={{ top: `calc(${Math.min(scrollProgress, 1) * 100}% - 15px)` }}>
           <svg viewBox="0 0 24 24" focusable="false">
