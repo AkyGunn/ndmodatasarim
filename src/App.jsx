@@ -3,7 +3,14 @@ import React, { useEffect, useState } from 'react'
 const publicAsset = (fileName) => `${import.meta.env.BASE_URL}${fileName}`
 
 export default function App() {
-  const page = window.location.pathname.endsWith('/prices.html') ? 'prices' : window.location.pathname.endsWith('/about.html') ? 'about' : window.location.pathname.endsWith('/contact.html') ? 'contact' : 'home'
+  const path = window.location.pathname.toLowerCase().replace(/\/+$/, '')
+  const page = path.endsWith('/prices.html') || path.endsWith('/prices') || path.endsWith('/cenik')
+    ? 'prices'
+    : path.endsWith('/about.html') || path.endsWith('/about') || path.endsWith('/o-nas')
+      ? 'about'
+      : path.endsWith('/contact.html') || path.endsWith('/contact') || path.endsWith('/kontakt')
+        ? 'contact'
+        : 'home'
   const pageUrl = (file) => `${import.meta.env.BASE_URL}${file}`
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)

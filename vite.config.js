@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/ndmodatasarim/',
+  base: process.env.GITHUB_ACTIONS === 'true' ? '/ndmodatasarim/' : '/',
   build: {
     rollupOptions: {
       input: {
